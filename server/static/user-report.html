@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User report · Wikidata Notability</title>
+  <script defer src="/static/user-report.js"></script>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 62rem; margin: 2rem auto; padding: 0 1rem; }
+    a { color: light-dark(#2458a6, #94c2ff); }
+    h1 { margin-bottom: 0; }
+    nav, form, .actions, #filters { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+    input, button { font: inherit; padding: .35rem .6rem; }
+    button:enabled { cursor: pointer; }
+    #user { width: min(18rem, 65vw); }
+    fieldset { margin: 1.25rem 0; border: 1px solid #8888; border-radius: .5rem; }
+    legend, th { font-weight: 600; }
+    #filters { gap: .4rem; margin-top: .65rem; font-size: .9rem; }
+    button { border: 1px solid #8889; border-radius: .4rem; }
+    button[aria-pressed] { background: transparent; color: inherit; font-variant-numeric: tabular-nums; }
+    button[aria-pressed=true] { background: light-dark(#2458a6, #94c2ff); color: light-dark(white, #10213b); }
+    button[aria-pressed=true]::after { content: " ✓"; }
+    :root { --none: light-dark(#b00020, #ff3b30); }
+    #overview-bar:not([hidden]) {
+      display: flex; direction: ltr; height: 1rem; margin: .5rem 0 1rem;
+      border: 1px solid #8889; border-radius: 999px; overflow: hidden; --stripe-width: 8px;
+    }
+    #overview-bar > span { background: var(--swatch); box-shadow: inset 0 0 0 1px #ffffff2e; }
+    .classification { white-space: nowrap; --stripe-width: 3px; }
+    .classification::before {
+      content: ""; display: inline-block; width: .85em; height: .85em;
+      margin-inline-end: .45em; vertical-align: -.04em; border-radius: 50%;
+      background: var(--swatch); outline: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    }
+    .bucket-empty { --swatch: white; }
+    .bucket-none { --swatch: var(--none); }
+    .bucket-weak { --swatch: light-dark(#b26a00, #ffd166); }
+    .bucket-strong { --swatch: light-dark(#1b7f2a, #81c995); }
+    .bucket-unknown { --swatch: light-dark(#6c727a, #9aa0a6); }
+    .bucket-redirect { --swatch: #7b1fa2; }
+    .bucket-deleted { --swatch: black; }
+    .bucket-partial-weak { --stripe: light-dark(#c05d00, #ffb566); }
+    .bucket-partial-strong { --stripe: light-dark(#1d6f2c, #8bd98f); }
+    .bucket-partial-weak, .bucket-partial-strong {
+      --swatch: repeating-linear-gradient(135deg, var(--none) 0 var(--stripe-width),
+        var(--stripe) var(--stripe-width) calc(2 * var(--stripe-width)));
+    }
+    button:enabled:hover { border-color: currentColor; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #8885; }
+    td.item { min-width: 12rem; overflow-wrap: anywhere; }
+    td.item strong { display: block; }
+    td.item small { margin: .15rem 0 0; color: light-dark(#555, #ccc); }
+    .freshness { width: 1%; text-align: center; }
+    .freshness svg { vertical-align: middle; color: light-dark(#995c00, #ffc451); }
+    tr.review { background: light-dark(#fff3d5, #483419); }
+    tr.review td:first-child { border-left: 4px solid #d38a10; }
+    tr.review td:nth-child(2) { font-weight: 600; }
+    #status { font-weight: 600; }
+    #connection { font-size: .9rem; }
+    tbody tr:hover { background: #818fa917; }
+    small { display: block; margin: .65rem 0; }
+    td.created { white-space: nowrap; }
+    td.created small { display: inline; margin: 0; color: light-dark(#555, #ccc); }
+    #results { overflow-x: auto; }
+    #pages { margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Item report</a>
+    <a href="/creations/event">Event report</a>
+    <a href="/creations">Creations</a>
+    <a href="/creations.md">Class guide</a>
+    <a id="contributions" hidden target="_blank" rel="noopener noreferrer">Wikidata creations (500)</a>
+  </nav>
+  <h1>User report</h1>
+  <p>Leave dates blank for all creations. Enter a UTC date (YYYY-MM-DD) or a timestamp with a time zone. The end is exclusive.</p>
+  <form action="/user">
+    <label>Creator <input id="user" name="user" required placeholder="Wikidata username"></label>
+    <label>From <input id="start" name="start" placeholder="YYYY-MM-DD"></label>
+    <label>Before <input id="end" name="end" placeholder="YYYY-MM-DD"></label>
+    <button>Show report</button>
+    <button id="last-year" type="button">Last 12 months</button>
+    <button id="all-dates" type="button">All dates</button>
+    <input type="hidden" name="classes" id="classes">
+  </form>
+  <fieldset>
+    <legend>Overall class</legend>
+    <div id="overview-bar" hidden aria-hidden="true"></div>
+    <div class="actions">
+      <button id="show-review">EMPTY + NONE</button>
+      <button id="show-all">All creations</button>
+    </div>
+    <div id="filters" role="group" aria-label="Include or exclude individual classes"></div>
+    <small>Choose any combination of classes. Percentages appear once loading finishes and include all creations in the report, even those hidden by filters. Results are grouped by class, highest QID first.</small>
+  </fieldset>
+  <div class="actions">
+    <button id="share" disabled>Copy current view link</button>
+    <button id="talk" disabled>Copy talk page link (EMPTY + NONE)</button>
+    <button id="copy-items" disabled>Copy this page as {{Q}} list</button>
+    <span id="feedback" role="status"></span>
+  </div>
+  <small>EMPTY items have no statements or sitelinks. NONE means the checks found no evidence of notability.
+    Open an item report to check the evidence. As items improve, they leave the EMPTY + NONE list when the checks update.
+    UNKNOWN means some checks are still incomplete.</small>
+  <p id="connection" role="status"></p>
+  <p id="status" role="status"></p>
+  <div id="results" hidden>
+    <table>
+      <thead><tr>
+        <th>Item</th><th>Overall</th><th class="freshness">Freshness</th><th>Created (UTC)</th><th>Details</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <nav id="pages"><button id="prev">Previous</button><span id="range"></span><button id="next">Next</button></nav>
+  </div>
+</body>
+</html>

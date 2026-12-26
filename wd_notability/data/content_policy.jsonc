@@ -1,0 +1,113 @@
+{
+  // Seed content-policy config for the Wikidata-hosted content worker page.
+  // This file is JSONC, so comments and trailing commas are intentional.
+  "page_title": "User:Bovlb/wd-notability/content-config.jsonc",
+
+  "sources": {
+    "strong_identifier_property_qid": "Q62589316", // collection of properties that suggest notability
+    "strong_reference_properties": [
+      "P854", // reference URL
+      "P1065", // archive URL
+      "P1343", // described by source
+    ],
+    "weak_reference_properties": [
+      "P248", // stated in
+      "P4656", // Wikimedia import URL
+      "P2699", // URL
+    ],
+    "other_strong_properties": [
+      "P973", // described at URL
+      "P854", // reference URL; frequently appears at top level
+      "P1343", // described by source
+    ],
+    "weak_properties": [
+      "P856", // official website
+      "P1441", // present in work
+    ],
+  },
+
+  "identifiers": {
+    "identifier_property_qids": {
+      "online_account": "Q105388954", // online account identifier
+      "authority_control": "Q18614948", // authority control
+    },
+    "other_strong_identifiers": [
+      "P217", // inventory number
+      "P1031", // legal citation of this text
+    ],
+    "other_weak_identifiers": [
+      "P281", // postal code
+      "P625", // coordinate location
+      "P856", // official website
+      "P963", // streaming media URL
+      "P1433", // published in
+      "P6375", // street address
+      "P1957", // Wikisource index page URL
+      "P996", // document file on Wikimedia Commons
+      "P953", // work available at URL
+      "P2888", // exact match
+    ],
+    "weak_combinations": [
+      [
+        "P2010", // EXIF make
+        "P2009", // EXIF model
+      ],
+    ],
+  },
+
+  "sitelinks": {
+    "valid_projects": [
+      "wikipedia",
+      "wikivoyage",
+      "wikisource",
+      "wikiquote",
+      "wikinews",
+      "wikibooks",
+      "wikidata",
+      "wikispecies",
+      "wikiversity",
+      "wiktionary",
+      "commons",
+    ],
+    "invalid_namespaces": [
+      "talk",
+      "mediawiki",
+      "special",
+      "file",
+      "translations",
+      "user",
+      "draft",
+      "topic",
+    ],
+    "undetermined_projects": [
+      "meta",
+      "mediawiki",
+      "wikimania",
+    ],
+    "template_bad_subpages": [
+      "doc",
+      "XML",
+      "meta",
+      "sandbox",
+      "testcases",
+      "TemplateData",
+    ],
+    "wikidata_bad_namespaces": [
+      "main",
+      "property",
+      "lexeme",
+      "entity_schema",
+    ],
+    "wiktionary_bad_namespaces": [
+      "citations",
+      "main",
+    ],
+    "sitelink_like_properties": [
+      "P373", // Commons category
+    ],
+    "redirect_badges": [
+      "Q70894304", // redirect badge
+      "Q70893996", // redirect badge
+    ],
+  },
+}

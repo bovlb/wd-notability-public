@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creation history · Wikidata Notability</title>
+<script defer src="/static/creation-history.js"></script>
+<style>
+  :root { color-scheme: light dark; font: 16px/1.5 system-ui,sans-serif; --line: #8885;
+          --muted: light-dark(#515e70,#bac6d4); --blue: light-dark(#22599b,#9fcaff); }
+  body { max-width: 80rem; margin: 2rem auto; padding: 0 1rem; }
+  a { color: var(--blue); margin-right: 1rem; }
+  h1 { margin: 1rem 0 0; font-size: clamp(1.65rem,4vw,2.25rem); }
+  p { color: var(--muted); margin: .3rem 0 1rem; }
+  #filters, header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  button { font: inherit; font-size: .85rem; padding: .4rem .6rem; background: transparent;
+           border: 1px solid var(--line); border-radius: .4rem; cursor: pointer; color: inherit; }
+  button[aria-pressed=true] { border-color: var(--blue); background: light-dark(#eef5ff,#193045); }
+  button[aria-pressed=false] { opacity: .65; text-decoration: line-through; }
+  button:hover, button:focus-visible { outline: 2px solid var(--blue); }
+  i { display: inline-block; width: .75rem; height: .75rem; border: 1px solid #888; margin-right: .4rem; border-radius: 2px; }
+  header { justify-content: space-between; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+  #total { font-size: 1.35rem; }
+  #chart { display: flex; align-items: stretch; height: 18rem; padding: .5rem 0 1.8rem; }
+  #scale { display: flex; flex-direction: column; justify-content: space-between; text-align: right;
+           padding-right: .6rem; font-size: .8rem; color: var(--muted); }
+  #plot { flex: 1; display: flex; border-bottom: 1px solid var(--line);
+          background: linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 25%; }
+  #plot button { position: relative; flex: 1; min-width: 0; max-width: 5rem; border: 0; border-radius: 0;
+                 padding: 0; display: flex; flex-direction: column-reverse; }
+  #plot[data-period="total"] button { max-width: none; }
+  #plot[data-period="year"] small { left: 50%; transform: translateX(-50%); }
+  tfoot { position: sticky; bottom: 0; background: Canvas; font-weight: bold; }
+  select { font: inherit; padding: .25rem; }
+  #plot span { width: 100%; box-shadow: inset -1px 0 #8884; }
+  #plot .empty { box-shadow: inset 0 0 0 1px #9ba6b5; }
+  #plot button:is(:hover,:focus,[aria-current=true]) { background: #7799cc35; outline: 1px solid var(--blue); z-index: 1; }
+  #plot small { position: absolute; top: 102%; left: 0; font-size: .78rem; color: var(--muted); }
+  #detail { min-height: 3rem; font-variant-numeric: tabular-nums; margin-bottom: 1rem; }
+  summary { cursor: pointer; color: var(--blue); }
+  .scroll { overflow: auto; max-height: 32rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  td, th { text-align: right; padding: .45rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th { position: sticky; top: 0; background: Canvas; }
+  tr:hover { background: #7799cc20; }
+  @media(max-width: 700px) { #plot small.odd { display:none } #chart {height: 13rem} }
+</style>
+</head>
+<body>
+<nav><a href="/creations">Creations</a><a href="/user">User report</a><a href="/creations.md">Class guide</a></nav>
+<h1>Creation history</h1>
+<p>All recorded Wikidata creations, grouped by UTC creation date and overall class at scan time. Viewing this report requests no evaluations.</p>
+<p id="status" role="status">Loading monthly counts…</p>
+<main hidden id="history">
+  <div id="filters" role="group" aria-label="Overall classes">
+    <button id="all">All classes</button><button id="review">EMPTY + NONE</button>
+  </div>
+  <header>
+    <strong id="total"></strong>
+    <label>Group by <select id="period">
+      <option value="month">Month</option>
+      <option value="year">Year</option>
+      <option value="total">Grand total</option>
+    </select></label>
+    <label><input type="checkbox" id="share"> Show class shares</label>
+  </header>
+  <div id="chart"><div id="scale" aria-hidden="true"></div><div id="plot" role="group" aria-label="Creation counts"></div></div>
+  <div id="detail" aria-live="polite"></div>
+  <details><summary>Exact counts for selected classes</summary>
+    <div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div>
+  </details>
+</main>
+</body>
+</html>
