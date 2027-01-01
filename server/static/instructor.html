@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$report report · Wikidata Notability</title>
+  <script defer src="/static/report-combinations.js?v=counts1"></script>
+  <script defer src="/static/editor-blocks.js?v=$blocks_version"></script>
+  <script defer src="/static/instructor.js?v=$report_version"></script>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; --none: light-dark(#b00020, #ff3b30); }
+    body { max-width: 62rem; margin: 2rem auto; padding: 0 1rem; }
+    a { color: light-dark(#2458a6, #94c2ff); }
+    nav, form, .counts, .combinations { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+    input, button { font: inherit; padding: .35rem .6rem; }
+    input[name=url] { flex: 1; min-width: min(22rem, 100%); box-sizing: border-box; }
+    article { border-top: 1px solid #8886; padding: 1rem 0; overflow-wrap: anywhere; }
+    header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1rem; }
+    details[open] { flex-basis: 100%; margin-bottom: .5rem; }
+    summary { cursor: pointer; }
+    h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+    .bar { display: flex; height: 1rem; margin: .55rem 0; border: 1px solid #8889; border-radius: 1rem; overflow: hidden; --stripe-width: 8px; }
+    .bar span, .counts span::before { background: var(--swatch); }
+    .combinations[hidden] { display: none; }
+    .combinations { margin-top: .5rem; font-size: .9rem; }
+    .counts { font-size: .9rem; font-variant-numeric: tabular-nums; --stripe-width: 3px; }
+    .counts span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .35em; border-radius: 50%; border: 1px solid #8889; }
+    .bucket-empty { --swatch: white; }
+    .bucket-none { --swatch: var(--none); }
+    .bucket-weak { --swatch: light-dark(#b26a00, #ffd166); }
+    .bucket-strong { --swatch: light-dark(#1b7f2a, #81c995); }
+    .bucket-not-at-risk { --swatch: #36c; }
+    .bucket-unknown { --swatch: light-dark(#6c727a, #9aa0a6); }
+    .bucket-redirect { --swatch: #7b1fa2; }
+    .bucket-deleted { --swatch: black; }
+    .bucket-partial-weak { --stripe: light-dark(#c05d00, #ffb566); }
+    .bucket-partial-strong { --stripe: light-dark(#1d6f2c, #8bd98f); }
+    .bucket-partial-weak, .bucket-partial-strong {
+      --swatch: repeating-linear-gradient(135deg, var(--none) 0 var(--stripe-width),
+        var(--stripe) var(--stripe-width) calc(2 * var(--stripe-width)));
+    }
+    .combination { display: inline-flex; align-items: center; gap: .2rem; white-space: nowrap; }
+    .combination .swatch { width: .8em; height: .8em; background: var(--swatch); border: 1px solid #8889; border-radius: 50%; }
+    .combination span:last-child { margin-left: .25rem; }
+  </style>
+</head>
+<body>
+  $navigation
+  <h1>$report report</h1>
+  <p>Items created by participants and facilitators during each Outreach event. Counts use cached results only. Opening an event report can request updates.</p>
+  <form method="get">
+    <label for="user">$label</label>
+    <input id="user" name="$field" required pattern=".*\S.*">
+    <button>Show events</button>
+    <a id="instructor-dashboard" hidden>Outreach Dashboard profile</a>
+    <a id="user-report" hidden>User report</a>
+  </form>
+  <p id="status" role="status"></p>
+  <main></main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+nav.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem 1rem;
+  margin: 0 0 1.25rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font: 500 .95rem/1.5 system-ui, sans-serif;
+}
+.site-nav a {
+  margin: 0;
+  color: var(--link, var(--accent-2, light-dark(#2458a6, #94c2ff)));
+  text-decoration: none;
+}
+.site-nav a[aria-current] { color: inherit; font-weight: 700; }
+.site-nav a:is(:hover, :focus-visible, [aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
